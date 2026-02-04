@@ -34,7 +34,7 @@ function Gallery({ onBack }) {
       fetchImages(search || 'technology');
     }, 1000);
     return () => clearTimeout(delayDebounceFun);
-  }, [search]);
+  }, [search, fetchImages]);
 
   const handleLoadMore = () => {
     const nextPage = page + 1;
