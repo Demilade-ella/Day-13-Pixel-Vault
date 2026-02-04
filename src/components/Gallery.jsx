@@ -12,7 +12,7 @@ function Gallery({ onBack }) {
 
   const ACCESS_KEY = process.env.REACT_APP_UNSPLASH_ACCESS_KEY;
 
-  const fetchImages = async (query, pageNum = 1) => {
+  const fetchImages = useCallback(async (query, pageNum = 1) => {
     setLoading(true);
     try {
       const response = await fetch(
@@ -27,7 +27,7 @@ function Gallery({ onBack }) {
     } finally {
       setLoading(false);
     }
-  };
+  }, [ACCESS_KEY]);
 
   useEffect(() => {
     const delayDebounceFun = setTimeout(() => {
